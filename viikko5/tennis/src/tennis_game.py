@@ -16,27 +16,25 @@ class TennisGame:
             self.player2_points += 1
 
     def get_score(self):
-        score = ""
-
         if self.player1_points == self.player2_points:
-            if self.player1_points >= self.DEUCE_POINTS:
-                score = "Deuce"
-            else:
-                score = self.SCORE_NAMES[self.player1_points] + "-All"
-        elif (self.player1_points >= self.POINTS_TO_WIN
+            return self._tied_score()
+        if (self.player1_points >= self.POINTS_TO_WIN
                 or self.player2_points >= self.POINTS_TO_WIN):
-            difference = self.player1_points - self.player2_points
+            return self._endgame_score()
+        return self._ongoing_score()
 
-            if difference == 1:
-                score = "Advantage player1"
-            elif difference == -1:
-                score = "Advantage player2"
-            elif difference >= 2:
-                score = "Win for player1"
-            else:
-                score = "Win for player2"
-        else:
-            score = (self.SCORE_NAMES[self.player1_points] + "-"
-                     + self.SCORE_NAMES[self.player2_points])
+    def _tied_score(self):
+        if self.player1_points >= self.DEUCE_POINTS:
+            return "Deuce"
+        return f"{self.SCORE_NAMES[self.player1_points]}-All"
 
-        return score
+    def _endgame_score(self):
+        difference = self.player1_points - self.player2_points
+        leader = "player1" if difference > 0 else "player2"
+        if abs(difference) == 1:
+            return f"Advantage {leader}"
+        return f"Win for {leader}"
+
+    def _ongoing_score(self):
+        return (f"{self.SCORE_NAMES[self.player1_points]}-"
+                f"{self.SCORE_NAMES[self.player2_points]}")
