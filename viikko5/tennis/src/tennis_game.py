@@ -1,4 +1,8 @@
 class TennisGame:
+    POINTS_TO_WIN = 4
+    DEUCE_POINTS = 3
+    SCORE_NAMES = {0: "Love", 1: "Fifteen", 2: "Thirty", 3: "Forty"}
+
     def __init__(self, player1_name, player2_name):
         self.player1_name = player1_name
         self.player2_name = player2_name
@@ -13,18 +17,14 @@ class TennisGame:
 
     def get_score(self):
         score = ""
-        points = 0
 
         if self.player1_points == self.player2_points:
-            if self.player1_points == 0:
-                score = "Love-All"
-            elif self.player1_points == 1:
-                score = "Fifteen-All"
-            elif self.player1_points == 2:
-                score = "Thirty-All"
-            else:
+            if self.player1_points >= self.DEUCE_POINTS:
                 score = "Deuce"
-        elif self.player1_points >= 4 or self.player2_points >= 4:
+            else:
+                score = self.SCORE_NAMES[self.player1_points] + "-All"
+        elif (self.player1_points >= self.POINTS_TO_WIN
+                or self.player2_points >= self.POINTS_TO_WIN):
             difference = self.player1_points - self.player2_points
 
             if difference == 1:
@@ -36,20 +36,7 @@ class TennisGame:
             else:
                 score = "Win for player2"
         else:
-            for i in range(1, 3):
-                if i == 1:
-                    points = self.player1_points
-                else:
-                    score = score + "-"
-                    points = self.player2_points
-
-                if points == 0:
-                    score = score + "Love"
-                elif points == 1:
-                    score = score + "Fifteen"
-                elif points == 2:
-                    score = score + "Thirty"
-                elif points == 3:
-                    score = score + "Forty"
+            score = (self.SCORE_NAMES[self.player1_points] + "-"
+                     + self.SCORE_NAMES[self.player2_points])
 
         return score
