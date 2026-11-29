@@ -35,7 +35,7 @@ class TennisGame:
 
     def _endgame_score(self):
         difference = self.player1_points - self.player2_points
-        leader = self.player1_name if difference > 0 else self.player2_name
+        leader = "player1" if difference > 0 else "player2"
         if abs(difference) == 1:
             return f"Advantage {leader}"
         return f"Win for {leader}"
