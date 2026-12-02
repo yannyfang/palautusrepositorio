@@ -1,5 +1,5 @@
 # palautusrepositorio
 
-https://github.com/yannyfang120-art/ohtuvarasto.git
+https://github.com/yannyfang/ohtuvarasto.git
 
-https://github.com/yannyfang120-art/webcounter.git
+https://github.com/yannyfang/webcounter.git
