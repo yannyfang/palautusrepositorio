@@ -1,6 +1,6 @@
 from statistics import Statistics
 from player_reader import PlayerReader
-from matchers import And, Or, Not, All, HasAtLeast, HasFewerThan, PlaysIn
+from query_builder import QueryBuilder
 
 
 def main():
@@ -8,54 +8,25 @@ def main():
     reader = PlayerReader(url)
     stats = Statistics(reader)
 
-    print("PHI, vähintään 5 maalia ja 20 syöttöä:")
-    matcher = And(
-        HasAtLeast(5, "goals"),
-        HasAtLeast(20, "assists"),
-        PlaysIn("PHI")
-    )
+    query = QueryBuilder()
+
+    print("Kaikki pelaajat:")
+    matcher = query.build()
+    print(len(stats.matches(matcher)))
+
+    print("\nNYR:")
+    matcher = query.plays_in("NYR").build()
 
     for player in stats.matches(matcher):
         print(player)
 
-    print("\nNYR, ei vähintään 2 maalia (Not):")
-    matcher = And(
-        Not(HasAtLeast(2, "goals")),
-        PlaysIn("NYR")
-    )
-
-    for player in stats.matches(matcher):
-        print(player)
-
-    print("\nNYR, alle 2 maalia (HasFewerThan):")
-    matcher = And(
-        HasFewerThan(2, "goals"),
-        PlaysIn("NYR")
-    )
-
-    for player in stats.matches(matcher):
-        print(player)
-
-    print("\nKaikki pelaajat (All):")
-    print(len(stats.matches(All())))
-
-    print("\nVähintään 45 maalia tai 70 syöttöä (Or):")
-    matcher = Or(
-        HasAtLeast(45, "goals"),
-        HasAtLeast(70, "assists")
-    )
-
-    for player in stats.matches(matcher):
-        print(player)
-
-    print("\nVähintään 70 pistettä, joukkue COL, FLA tai BOS:")
-    matcher = And(
-        HasAtLeast(70, "points"),
-        Or(
-            PlaysIn("COL"),
-            PlaysIn("FLA"),
-            PlaysIn("BOS")
-        )
+    print("\nNYR, vähintään 10 mutta alle 20 maalia:")
+    matcher = (
+        query
+        .plays_in("NYR")
+        .has_at_least(10, "goals")
+        .has_fewer_than(20, "goals")
+        .build()
     )
 
     for player in stats.matches(matcher):
