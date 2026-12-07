@@ -1,41 +1,37 @@
-class Summa:
+class Komento:
     def __init__(self, sovelluslogiikka, lue_syote):
         self._sovelluslogiikka = sovelluslogiikka
         self._lue_syote = lue_syote
+        self._edellinen_arvo = 0
 
     def suorita(self):
-        self._sovelluslogiikka.plus(_lue_luku(self._lue_syote))
+        self._edellinen_arvo = self._sovelluslogiikka.arvo()
+        self._toteuta()
 
-
-class Erotus:
-    def __init__(self, sovelluslogiikka, lue_syote):
-        self._sovelluslogiikka = sovelluslogiikka
-        self._lue_syote = lue_syote
-
-    def suorita(self):
-        self._sovelluslogiikka.miinus(_lue_luku(self._lue_syote))
-
-
-class Nollaus:
-    def __init__(self, sovelluslogiikka, lue_syote):
-        self._sovelluslogiikka = sovelluslogiikka
-        self._lue_syote = lue_syote
-
-    def suorita(self):
+    def kumoa(self):
         self._sovelluslogiikka.nollaa()
+        self._sovelluslogiikka.plus(self._edellinen_arvo)
+
+    def _toteuta(self):
+        raise NotImplementedError()
+
+    def _lue_luku(self):
+        try:
+            return int(self._lue_syote())
+        except Exception:
+            return 0
 
 
-class Kumoa:
-    def __init__(self, sovelluslogiikka, lue_syote):
-        self._sovelluslogiikka = sovelluslogiikka
-        self._lue_syote = lue_syote
-
-    def suorita(self):
-        pass  # toteutetaan myöhemmin, kun sovelluslogiikka tukee kumoamista
+class Summa(Komento):
+    def _toteuta(self):
+        self._sovelluslogiikka.plus(self._lue_luku())
 
 
-def _lue_luku(lue_syote):
-    try:
-        return int(lue_syote())
-    except Exception:
-        return 0
+class Erotus(Komento):
+    def _toteuta(self):
+        self._sovelluslogiikka.miinus(self._lue_luku())
+
+
+class Nollaus(Komento):
+    def _toteuta(self):
+        self._sovelluslogiikka.nollaa()
