@@ -30,26 +30,52 @@ Toinen pelaaja voi voittaa ensimmäisen
     Pelaa kierros
     Pisteet ovat    0    1
 
-Peli päättyy ensimmäisen pelaajan viidenteen voittoon
+Peli jatkuu ensimmäisen pelaajan tuloksessa 3-2
     Valitse pelimuoto    a
-    FOR    ${kierros}    IN RANGE    5
-        Valitse siirto    ekan    k
-        Valitse siirto    tokan    s
-        Pelaa kierros
-    END
-    Pisteet ovat    5    0
-    Get Text    css=.voittaja    contains    Pelaaja 1
-    Click    css=.uusi-peli button
-    Pisteet ovat    0    0
+    Pelaa kierrokset    eka    toka    eka    toka    eka
+    Pisteet ovat    3    2
+    Get Text    css=.siirtolomake button.pelaa    ==    Pelaa kierros
 
-Peli päättyy toisen pelaajan viidenteen voittoon
+Peli päättyy ensimmäisen pelaajan tuloksessa 3-1
     Valitse pelimuoto    a
-    FOR    ${kierros}    IN RANGE    5
-        Valitse siirto    ekan    s
-        Valitse siirto    tokan    k
-        Pelaa kierros
-    END
-    Pisteet ovat    0    5
+    Pelaa kierrokset    eka    toka    eka    eka
+    Pisteet ovat    3    1
+    Get Text    css=.voittaja    contains    Pelaaja 1
+
+Peli jatkuu toisen pelaajan tuloksessa 2-3
+    Valitse pelimuoto    a
+    Pelaa kierrokset    toka    eka    toka    eka    toka
+    Pisteet ovat    2    3
+    Get Text    css=.siirtolomake button.pelaa    ==    Pelaa kierros
+
+Peli päättyy toisen pelaajan tuloksessa 1-3
+    Valitse pelimuoto    a
+    Pelaa kierrokset    toka    eka    toka    toka
+    Pisteet ovat    1    3
+    Get Text    css=.voittaja    contains    Pelaaja 2
+
+Peli jatkuu ensimmäisen pelaajan tuloksessa 4-3
+    Valitse pelimuoto    a
+    Pelaa kierrokset    eka    toka    eka    toka    eka    toka    eka
+    Pisteet ovat    4    3
+    Get Text    css=.siirtolomake button.pelaa    ==    Pelaa kierros
+
+Peli päättyy ensimmäisen pelaajan tuloksessa 5-3
+    Valitse pelimuoto    a
+    Pelaa kierrokset    eka    toka    eka    toka    eka    toka    eka    eka
+    Pisteet ovat    5    3
+    Get Text    css=.voittaja    contains    Pelaaja 1
+
+Peli jatkuu toisen pelaajan tuloksessa 3-4
+    Valitse pelimuoto    a
+    Pelaa kierrokset    toka    eka    toka    eka    toka    eka    toka
+    Pisteet ovat    3    4
+    Get Text    css=.siirtolomake button.pelaa    ==    Pelaa kierros
+
+Peli päättyy toisen pelaajan tuloksessa 3-5
+    Valitse pelimuoto    a
+    Pelaa kierrokset    toka    eka    toka    eka    toka    eka    toka    toka
+    Pisteet ovat    3    5
     Get Text    css=.voittaja    contains    Pelaaja 2
 
 Uusi peli nollaa pisteet kesken pelin
@@ -103,6 +129,19 @@ Valitse siirto
 
 Pelaa kierros
     Click    css=button.pelaa
+
+Pelaa kierrokset
+    [Arguments]    @{voittajat}
+    FOR    ${voittaja}    IN    @{voittajat}
+        IF    $voittaja == "eka"
+            Valitse siirto    ekan    k
+            Valitse siirto    tokan    s
+        ELSE
+            Valitse siirto    ekan    s
+            Valitse siirto    tokan    k
+        END
+        Pelaa kierros
+    END
 
 Tasapelit ovat
     [Arguments]    ${maara}
