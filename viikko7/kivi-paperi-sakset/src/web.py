@@ -21,7 +21,7 @@ SIIRTOJEN_NIMET = {"k": "kivi", "p": "paperi", "s": "sakset"}
 
 
 def peli_ohi(ekan_pisteet, tokan_pisteet):
-    return ekan_pisteet >= 5 or tokan_pisteet >= 5
+    return max(ekan_pisteet, tokan_pisteet) >= 3 and abs(ekan_pisteet - tokan_pisteet) >= 2
 
 
 def _uusi_peli(pelimuoto=None):

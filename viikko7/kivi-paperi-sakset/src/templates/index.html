@@ -74,7 +74,7 @@
             <h3>Peli päättyi</h3>
             <p class="voittaja">
               Voittaja:
-              {% if peli.ekan_pisteet >= 5 %}
+              {% if peli.ekan_pisteet > peli.tokan_pisteet %}
                 Pelaaja 1
               {% else %}
                 {% if peli.pelimuoto == "a" %}Pelaaja 2{% else %}Tekoäly{% endif %}
