@@ -40,9 +40,11 @@ class TekoalyParannettu:
         # - jos kiviä eniten, annetaan aina paperi
         # - jos papereita eniten, annetaan aina sakset
         # muulloin annetaan aina kivi
-        if k > p or k > s:
+        suurin = max(k, p, s)
+        # Tasatilanteessa järjestys on kivi, paperi, sakset.
+        if k == suurin:
             return "p"
-        elif p > k or p > s:
+        elif p == suurin:
             return "s"
         else:
             return "k"
