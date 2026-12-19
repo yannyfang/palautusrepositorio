@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="fi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kivi, paperi, sakset</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='tyyli.css') }}">
+</head>
+<body>
+  <main class="pelilauta">
+    <header>
+      <p class="ylateksti">Klassinen peli</p>
+      <h1>Kivi, paperi, sakset</h1>
+      <p>Valitse pelimuoto ja näytä, kuka hallitsee kolme siirtoa.</p>
+    </header>
+
+    <section class="pelimuodot" aria-labelledby="pelimuoto-otsikko">
+      <h2 id="pelimuoto-otsikko">Valitse pelimuoto</h2>
+      <form action="{{ url_for('valitse_pelimuoto') }}" method="post">
+        {% for tunnus, nimi in pelimuodot.items() %}
+          <button
+            class="pelimuoto{% if peli.pelimuoto == tunnus %} valittu{% endif %}"
+            type="submit"
+            name="pelimuoto"
+            value="{{ tunnus }}"
+            aria-pressed="{{ 'true' if peli.pelimuoto == tunnus else 'false' }}"
+          >
+            <span class="pelimuodon-tunnus">{{ tunnus }}</span>
+            <span>{{ nimi }}</span>
+          </button>
+        {% endfor %}
+      </form>
+    </section>
+
+    {% with viestit = get_flashed_messages() %}
+      {% if viestit %}
+        <p class="viesti" role="status">{{ viestit[0] }}</p>
+      {% endif %}
+    {% endwith %}
+
+    {% if peli.pelimuoto %}
+      <section class="peli" aria-labelledby="pelin-otsikko">
+        <div class="peliotsikko">
+          <div>
+            <p class="ylateksti">Peli käynnissä</p>
+            <h2 id="pelin-otsikko">{{ pelimuodot[peli.pelimuoto] }}</h2>
+          </div>
+          <div class="tasapelit">
+            <span>Tasapelit</span>
+            <strong>{{ peli.tasapelit }}</strong>
+          </div>
+        </div>
+
+        <div class="pisteet" aria-label="Pistetilanne">
+          <div>
+            <span>Pelaaja 1</span>
+            <strong>{{ peli.ekan_pisteet }}</strong>
+          </div>
+          <span class="pisteviiva">–</span>
+          <div>
+            <span>
+              {% if peli.pelimuoto == "a" %}
+                Pelaaja 2
+              {% else %}
+                Tekoäly
+              {% endif %}
+            </span>
+            <strong>{{ peli.tokan_pisteet }}</strong>
+          </div>
+        </div>
+
+        <form class="siirtolomake" action="{{ url_for('tee_siirto') }}" method="post">
+          <fieldset>
+            <legend>
+              {% if peli.pelimuoto == "a" %}
+                Pelaaja 1 – valitse siirto
+              {% else %}
+                Valitse siirtosi
+              {% endif %}
+            </legend>
+            <div class="siirrot">
+              {% for tunnus, nimi, emoji in [("k", "Kivi", "✊"), ("p", "Paperi", "✋"), ("s", "Sakset", "✌️")] %}
+                <input id="ekan-{{ tunnus }}" type="radio" name="ekan_siirto" value="{{ tunnus }}" required>
+                <label for="ekan-{{ tunnus }}"><span>{{ emoji }}</span>{{ nimi }}</label>
+              {% endfor %}
+            </div>
+          </fieldset>
+
+          {% if peli.pelimuoto == "a" %}
+            <fieldset>
+              <legend>Pelaaja 2 – valitse siirto</legend>
+              <div class="siirrot">
+                {% for tunnus, nimi, emoji in [("k", "Kivi", "✊"), ("p", "Paperi", "✋"), ("s", "Sakset", "✌️")] %}
+                  <input id="tokan-{{ tunnus }}" type="radio" name="tokan_siirto" value="{{ tunnus }}" required>
+                  <label for="tokan-{{ tunnus }}"><span>{{ emoji }}</span>{{ nimi }}</label>
+                {% endfor %}
+              </div>
+            </fieldset>
+          {% else %}
+            <p class="tekoalyhuomio">Tekoäly valitsee siirtonsa automaattisesti.</p>
+          {% endif %}
+
+          <button class="pelaa" type="submit">Pelaa kierros</button>
+        </form>
+
+        {% if peli.viimeisin_siirto %}
+          <div class="tulos" role="status">
+            <strong>Edellinen kierros</strong>
+            <p>
+              Pelaaja 1: {{ siirtojen_nimet[peli.viimeisin_siirto.eka] }}
+              ·
+              {% if peli.pelimuoto == "a" %}
+                Pelaaja 2:
+              {% else %}
+                Tekoäly:
+              {% endif %}
+              {{ siirtojen_nimet[peli.viimeisin_siirto.toka] }}
+            </p>
+            {% if peli.pelimuoto != "a" %}
+              <p>Tekoälyn valitsema siirto: <strong>{{ siirtojen_nimet[peli.viimeisin_siirto.toka] }}</strong></p>
+            {% endif %}
+          </div>
+        {% endif %}
+      </section>
+    {% endif %}
+  </main>
+</body>
+</html>
