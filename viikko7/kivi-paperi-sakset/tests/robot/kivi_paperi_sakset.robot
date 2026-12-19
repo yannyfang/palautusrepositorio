@@ -30,6 +30,28 @@ Toinen pelaaja voi voittaa ensimmäisen
     Pelaa kierros
     Pisteet ovat    0    1
 
+Peli päättyy ensimmäisen pelaajan viidenteen voittoon
+    Valitse pelimuoto    a
+    FOR    ${kierros}    IN RANGE    5
+        Valitse siirto    ekan    k
+        Valitse siirto    tokan    s
+        Pelaa kierros
+    END
+    Pisteet ovat    5    0
+    Get Text    css=.voittaja    contains    Pelaaja 1
+    Click    css=.pelin-loppu button
+    Pisteet ovat    0    0
+
+Peli päättyy toisen pelaajan viidenteen voittoon
+    Valitse pelimuoto    a
+    FOR    ${kierros}    IN RANGE    5
+        Valitse siirto    ekan    s
+        Valitse siirto    tokan    k
+        Pelaa kierros
+    END
+    Pisteet ovat    0    5
+    Get Text    css=.voittaja    contains    Pelaaja 2
+
 Ihminen voi pelata tavallista tekoälyä vastaan
     Valitse pelimuoto    b
     Valitse siirto    ekan    s

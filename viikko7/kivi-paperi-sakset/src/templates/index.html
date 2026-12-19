@@ -69,39 +69,56 @@
           </div>
         </div>
 
-        <form class="siirtolomake" action="{{ url_for('tee_siirto') }}" method="post">
-          <fieldset>
-            <legend>
-              {% if peli.pelimuoto == "a" %}
-                Pelaaja 1 – valitse siirto
+        {% if peli_ohi(peli.ekan_pisteet, peli.tokan_pisteet) %}
+          <div class="pelin-loppu" role="status">
+            <h3>Peli päättyi</h3>
+            <p class="voittaja">
+              Voittaja:
+              {% if peli.ekan_pisteet >= 5 %}
+                Pelaaja 1
               {% else %}
-                Valitse siirtosi
+                {% if peli.pelimuoto == "a" %}Pelaaja 2{% else %}Tekoäly{% endif %}
               {% endif %}
-            </legend>
-            <div class="siirrot">
-              {% for tunnus, nimi, emoji in [("k", "Kivi", "✊"), ("p", "Paperi", "✋"), ("s", "Sakset", "✌️")] %}
-                <input id="ekan-{{ tunnus }}" type="radio" name="ekan_siirto" value="{{ tunnus }}" required>
-                <label for="ekan-{{ tunnus }}"><span>{{ emoji }}</span>{{ nimi }}</label>
-              {% endfor %}
-            </div>
-          </fieldset>
-
-          {% if peli.pelimuoto == "a" %}
+            </p>
+            <form action="{{ url_for('uusi_peli') }}" method="post">
+              <button class="pelaa" type="submit">Aloita uusi peli</button>
+            </form>
+          </div>
+        {% else %}
+          <form class="siirtolomake" action="{{ url_for('tee_siirto') }}" method="post">
             <fieldset>
-              <legend>Pelaaja 2 – valitse siirto</legend>
+              <legend>
+                {% if peli.pelimuoto == "a" %}
+                  Pelaaja 1 – valitse siirto
+                {% else %}
+                  Valitse siirtosi
+                {% endif %}
+              </legend>
               <div class="siirrot">
                 {% for tunnus, nimi, emoji in [("k", "Kivi", "✊"), ("p", "Paperi", "✋"), ("s", "Sakset", "✌️")] %}
-                  <input id="tokan-{{ tunnus }}" type="radio" name="tokan_siirto" value="{{ tunnus }}" required>
-                  <label for="tokan-{{ tunnus }}"><span>{{ emoji }}</span>{{ nimi }}</label>
+                  <input id="ekan-{{ tunnus }}" type="radio" name="ekan_siirto" value="{{ tunnus }}" required>
+                  <label for="ekan-{{ tunnus }}"><span>{{ emoji }}</span>{{ nimi }}</label>
                 {% endfor %}
               </div>
             </fieldset>
-          {% else %}
-            <p class="tekoalyhuomio">Tekoäly valitsee siirtonsa automaattisesti.</p>
-          {% endif %}
 
-          <button class="pelaa" type="submit">Pelaa kierros</button>
-        </form>
+            {% if peli.pelimuoto == "a" %}
+              <fieldset>
+                <legend>Pelaaja 2 – valitse siirto</legend>
+                <div class="siirrot">
+                  {% for tunnus, nimi, emoji in [("k", "Kivi", "✊"), ("p", "Paperi", "✋"), ("s", "Sakset", "✌️")] %}
+                    <input id="tokan-{{ tunnus }}" type="radio" name="tokan_siirto" value="{{ tunnus }}" required>
+                    <label for="tokan-{{ tunnus }}"><span>{{ emoji }}</span>{{ nimi }}</label>
+                  {% endfor %}
+                </div>
+              </fieldset>
+            {% else %}
+              <p class="tekoalyhuomio">Tekoäly valitsee siirtonsa automaattisesti.</p>
+            {% endif %}
+
+            <button class="pelaa" type="submit">Pelaa kierros</button>
+          </form>
+        {% endif %}
 
         {% if peli.viimeisin_siirto %}
           <div class="tulos" role="status">

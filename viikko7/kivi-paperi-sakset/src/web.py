@@ -20,6 +20,10 @@ SIIRROT = {"k", "p", "s"}
 SIIRTOJEN_NIMET = {"k": "kivi", "p": "paperi", "s": "sakset"}
 
 
+def peli_ohi(ekan_pisteet, tokan_pisteet):
+    return ekan_pisteet >= 5 or tokan_pisteet >= 5
+
+
 def _uusi_peli(pelimuoto=None):
     return {
         "pelimuoto": pelimuoto,
@@ -54,6 +58,7 @@ def etusivu():
         "index.html",
         peli=peli,
         pelimuodot=PELIMUODOT,
+        peli_ohi=peli_ohi,
         siirtojen_nimet=SIIRTOJEN_NIMET,
     )
 
@@ -69,9 +74,19 @@ def valitse_pelimuoto():
     return redirect(url_for("etusivu"))
 
 
+@app.post("/uusi-peli")
+def uusi_peli():
+    peli = session.get("peli", _uusi_peli())
+    session["peli"] = _uusi_peli(peli["pelimuoto"])
+    return redirect(url_for("etusivu"))
+
+
 @app.post("/siirto")
 def tee_siirto():
     peli = session.get("peli", _uusi_peli())
+    if peli_ohi(peli["ekan_pisteet"], peli["tokan_pisteet"]):
+        return redirect(url_for("etusivu"))
+
     ekan_siirto = request.form.get("ekan_siirto")
     tokan_siirto = request.form.get("tokan_siirto")
 

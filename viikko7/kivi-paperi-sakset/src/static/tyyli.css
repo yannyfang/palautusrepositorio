@@ -243,7 +243,8 @@ legend {
 }
 
 .tulos,
-.viesti {
+.viesti,
+.pelin-loppu {
   margin-top: 20px;
   padding: 16px;
   border-radius: 10px;
@@ -253,8 +254,17 @@ legend {
 }
 
 .tulos p:last-child,
-.viesti {
+.viesti,
+.pelin-loppu p:last-child {
   margin-bottom: 0;
+}
+
+.pelin-loppu h3 {
+  margin-bottom: 8px;
+}
+
+.pelin-loppu form {
+  margin-top: 18px;
 }
 
 @media (max-width: 640px) {
