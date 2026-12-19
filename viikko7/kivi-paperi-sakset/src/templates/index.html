@@ -80,9 +80,6 @@
                 {% if peli.pelimuoto == "a" %}Pelaaja 2{% else %}Tekoäly{% endif %}
               {% endif %}
             </p>
-            <form action="{{ url_for('uusi_peli') }}" method="post">
-              <button class="pelaa" type="submit">Aloita uusi peli</button>
-            </form>
           </div>
         {% else %}
           <form class="siirtolomake" action="{{ url_for('tee_siirto') }}" method="post">
@@ -119,6 +116,10 @@
             <button class="pelaa" type="submit">Pelaa kierros</button>
           </form>
         {% endif %}
+
+        <form class="uusi-peli" action="{{ url_for('uusi_peli') }}" method="post">
+          <button class="uusi-peli-nappi" type="submit">Uusi peli</button>
+        </form>
 
         {% if peli.viimeisin_siirto %}
           <div class="tulos" role="status">

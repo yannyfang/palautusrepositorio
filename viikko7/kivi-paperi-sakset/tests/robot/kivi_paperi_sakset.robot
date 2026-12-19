@@ -39,7 +39,7 @@ Peli päättyy ensimmäisen pelaajan viidenteen voittoon
     END
     Pisteet ovat    5    0
     Get Text    css=.voittaja    contains    Pelaaja 1
-    Click    css=.pelin-loppu button
+    Click    css=.uusi-peli button
     Pisteet ovat    0    0
 
 Peli päättyy toisen pelaajan viidenteen voittoon
@@ -51,6 +51,21 @@ Peli päättyy toisen pelaajan viidenteen voittoon
     END
     Pisteet ovat    0    5
     Get Text    css=.voittaja    contains    Pelaaja 2
+
+Uusi peli nollaa pisteet kesken pelin
+    Valitse pelimuoto    a
+    FOR    ${kierros}    IN RANGE    2
+        Valitse siirto    ekan    k
+        Valitse siirto    tokan    s
+        Pelaa kierros
+    END
+    Pisteet ovat    2    0
+    Click    css=.uusi-peli button
+    Pisteet ovat    0    0
+    Valitse siirto    ekan    k
+    Valitse siirto    tokan    s
+    Pelaa kierros
+    Pisteet ovat    1    0
 
 Ihminen voi pelata tavallista tekoälyä vastaan
     Valitse pelimuoto    b
