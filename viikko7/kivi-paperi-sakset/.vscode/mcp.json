@@ -1,0 +1,12 @@
+{
+  "servers": {
+    "playwright": {
+      "type": "stdio",
+      "command": "C:\\Program Files\\nodejs\\npx.cmd",
+      "env": {
+        "PATH": "C:\\Program Files\\nodejs;${env:PATH}"
+      },
+      "args": ["-y", "@playwright/mcp@latest", "--browser", "chromium"]
+    }
+  }
+}
